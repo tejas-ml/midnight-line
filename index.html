@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#07090c" />
+<title>Midnight Line</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%2307090c' width='100' height='100' rx='18'/%3E%3Ctext y='.78em' x='8' font-size='72'%3E%F0%9F%9A%82%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Teko:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body data-state="menu">
+<canvas id="view"></canvas>
+<div id="vignette"></div>
+<div id="flash"></div>
+
+<header id="hud">
+  <div class="hud-top">
+    <div>
+      <p class="eyebrow">Midnight Line</p>
+      <p class="score"><span id="score">0</span> <em>saved</em></p>
+    </div>
+    <div class="hud-side">
+      <p class="best">Best <strong id="best">0</strong></p>
+      <p id="doorLamp" class="shut">Doors shut</p>
+    </div>
+  </div>
+  <div class="meter">
+    <div class="meter-label"><span>Speed</span><span id="speedRead">0 km/h</span></div>
+    <div class="bar" id="speedBar"><div id="speedFill"></div><div id="hordeMark" title="Horde speed"></div></div>
+  </div>
+  <div class="meter">
+    <div class="meter-label"><span>Horde</span><span id="gapRead">behind you</span></div>
+    <div class="bar" id="gapBar"><div id="gapFill"></div></div>
+  </div>
+  <p id="nextRead"></p>
+  <div id="intrude" hidden>
+    <div id="intrudeFill"></div>
+    <span>Climbing in</span>
+  </div>
+</header>
+
+<p id="statusLine"></p>
+<p id="toast"></p>
+<div id="live" class="sr-only" aria-live="polite"></div>
+
+<div id="controls">
+  <div class="doors">
+    <button type="button" id="openBtn" class="btn door-open" tabindex="-1">Open door<small>F</small></button>
+    <button type="button" id="closeBtn" class="btn door-close" tabindex="-1">Close door<small>G</small></button>
+  </div>
+  <div class="drive">
+    <button type="button" id="brakeBtn" class="btn brake" tabindex="-1">Brake<small>S</small></button>
+    <button type="button" id="goBtn" class="btn go" tabindex="-1">Go<small>W</small></button>
+  </div>
+</div>
+
+<section id="menu" class="panel">
+  <p class="eyebrow">Night run</p>
+  <h1>Midnight Line</h1>
+  <p class="tag">You look down on the last train still rolling. The dead are running up the track behind it.</p>
+  <ol>
+    <li><b>Go</b> keeps you ahead. Stay slow and they take the train.</li>
+    <li><b>Brake</b> to a stop beside each station.</li>
+    <li><b>Open door</b> and hold still while people climb aboard.</li>
+    <li><b>Close door</b> before the dead get in. Then go.</li>
+  </ol>
+  <p class="tag dim">Your score is every passenger you pick up. Each station is harder than the last.</p>
+  <button type="button" id="startBtn" class="btn go big">Start the run</button>
+  <p class="keys">Keys: hold W or ↑ to go, S or ↓ to brake, F to open, G to close. P pauses.</p>
+</section>
+
+<section id="gameover" class="panel" hidden>
+  <p class="eyebrow">Run over</p>
+  <h2 id="deathTitle">The horde took the train</h2>
+  <p class="final"><span id="finalScore">0</span> <em>passengers saved</em></p>
+  <p id="finalDetail"></p>
+  <p id="finalBest"></p>
+  <button type="button" id="againBtn" class="btn go big">Run again</button>
+</section>
+
+<section id="paused" class="panel mini" hidden>
+  <h2>Paused</h2>
+  <p>The horde holds. It will not hold for long.</p>
+  <button type="button" id="resumeBtn" class="btn go big">Resume</button>
+</section>
+
+<button type="button" id="muteBtn" aria-label="Mute sound">♪</button>
+
+<script src="game.js"></script>
+</body>
+</html>
